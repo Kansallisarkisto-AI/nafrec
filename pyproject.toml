@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 dependencies = [
   "lxml>=6.0.2",
   "numpy>=1.24.3",
-  "opencv-python-headless>=4.8.1.78",
+  "opencv-contrib-python-headless>=4.10",
   "pillow>=9.5.0",
   "pydantic>=2.6.1",
   "rfdetr>=1.11.2",
@@ -46,8 +46,8 @@ classifiers = ["Programming Language :: Python"]
 [project.optional-dependencies]
 cpu = ["onnxruntime>=1.18"]
 cpu-openvino = ["onnxruntime-openvino>=1.18"]
-gpu = ["onnxruntime-gpu[cuda,cudnn]>=1.27", "tensorrt-cu13<11", "tensorrt-cu13-bindings<11", "tensorrt-cu13-libs<11"]  # TensorRT < 11 to avoid obscure bug
-gpu-cu12 = ["onnxruntime-gpu[cuda,cudnn]<1.27", "tensorrt-cu12<11", "tensorrt-cu12-bindings<11", "tensorrt-cu12-libs<11"]  # TensorRT < 11 to avoid obscure bug
+gpu = ["onnxruntime-gpu[cuda,cudnn]>=1.27", "tensorrt-cu13<11", "tensorrt-cu13-bindings<11", "tensorrt-cu13-libs<11", "nvidia-curand"]  # TensorRT < 11 to avoid obscure bug
+gpu-cu12 = ["onnxruntime-gpu[cuda,cudnn]<1.27", "tensorrt-cu12<11", "tensorrt-cu12-bindings<11", "tensorrt-cu12-libs<11", "nvidia-curand-cu12"]  # TensorRT < 11 to avoid obscure bug
 gpu-optimum = [
   "onnxruntime-gpu[cuda,cudnn]>=1.27",
   "optimum-onnx-naf",
@@ -55,6 +55,7 @@ gpu-optimum = [
   "tensorrt-cu13<11",  # TensorRT < 11 to avoid obscure bug
   "tensorrt-cu13-bindings<11",  # TensorRT < 11 to avoid obscure bug
   "tensorrt-cu13-libs<11",  # TensorRT < 11 to avoid obscure bug
+  "nvidia-curand",
 ]
 gpu-cu12-optimum = [
   "onnxruntime-gpu[cuda,cudnn]<1.27",
@@ -63,6 +64,7 @@ gpu-cu12-optimum = [
   "tensorrt-cu12<11",  # TensorRT < 11 to avoid obscure bug
   "tensorrt-cu12-bindings<11",  # TensorRT < 11 to avoid obscure bug
   "tensorrt-cu12-libs<11",  # TensorRT < 11 to avoid obscure bug
+  "nvidia-curand-cu12",
 ]
 gpu-amd-rocm = [
   "onnxruntime-rocm",
